@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg-main: var(--bg-main);
+  --color-bg-card: var(--bg-card);
+  --color-bg-hero-gray: var(--bg-hero-gray);
+  --color-txt-main: var(--txt-main);
+  --color-txt-muted: var(--txt-muted);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-border-main: var(--border-main);
+  --color-glow: var(--glow);
+  --shadow-premium: 0 4px 30px rgba(0, 0, 0, 0.03);
+  --shadow-premium-hover: 0 10px 40px rgba(0, 0, 0, 0.08);
+}
+
+:root {
+  --bg-main: #F5EFEB; /* Warm Cream/Beige */
+  --bg-card: #FCF9F7;
+  --bg-hero-gray: #FFF1F2;
+  --txt-main: #271416; /* Very Deep Burgundy Brown */
+  --txt-muted: #705E61;
+  --brand: #800F1E; /* Rich Burgundy/Cherry */
+  --brand-hover: #5C0B15;
+  --border-main: #E5DDD7;
+  --glow: rgba(128, 15, 30, 0.05);
+  
+  --sans: 'Inter', system-ui, -apple-system, sans-serif;
+  font-family: var(--sans);
+  color-scheme: light dark;
+  background-color: var(--bg-main);
+  color: var(--txt-main);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+.dark {
+  --bg-main: #0B0506; /* Much darker reddish-black */
+  --bg-card: #190B0D; /* Rich reddish dark card */
+  --bg-hero-gray: #240C10;
+  --txt-main: #F0EAE5; /* Elegant warm cream text */
+  --txt-muted: #A39194;
+  --brand: #F43F5E; /* Vibrant Cherry Rose */
+  --brand-hover: #FDA4AF;
+  --border-main: #331A1E; /* Reddish dark border */
+  --glow: rgba(244, 63, 94, 0.16); /* Reddish glow overlay */
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* Custom premium scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-main);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-main);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--txt-muted);
+}
+
+/* Glassmorphism utility classes */
+.glass {
+  background: var(--glass-bg, rgba(255, 255, 255, 0.7));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-main);
+}
+.dark .glass {
+  --glass-bg: rgba(21, 21, 24, 0.7);
+}
+
+/* Squircle curves as progressive enhancement */
+.squircle {
+  border-radius: 1.5rem;
+  @supports (corner-shape: squircle) {
+    corner-shape: squircle;
+  }
+}
+
+/* Grid background texture */
+.grid-bg {
+  background-image: radial-gradient(var(--border-main) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Custom gradients for Cherry Red & Elegant Dark Gradient theme */
+.bg-main-theme {
+  background-color: var(--bg-main);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+.dark .bg-main-theme {
+  background: linear-gradient(135deg, #0B0506 0%, #24050A 50%, #060203 100%);
+  background-attachment: fixed;
+}
+
+.bg-hero-theme {
+  background: linear-gradient(to bottom, #FFF1F2 0%, #FFE4E6 100%);
+  transition: background 0.3s ease;
+}
+.dark .bg-hero-theme {
+  background: linear-gradient(to bottom, #350C12 0%, #200508 100%);
+}
+
+/* Scroll reveal animations (progressive enhancement) */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes reveal-in {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .scroll-reveal {
+      animation: reveal-in auto linear both;
+      animation-timeline: view();
+      animation-range: entry 5% cover 30%;
+    }
+  }
+}
